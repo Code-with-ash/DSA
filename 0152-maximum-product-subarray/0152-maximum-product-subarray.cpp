@@ -2,17 +2,19 @@ class Solution {
 public:
     int maxProduct(vector<int>& nums) {
         int n = nums.size();
-        int maxproduct = INT_MIN;
-        int prefix = 1;
-        int suffix = 1;
-        for (int i = 0; i < n; i++) {
-            if (prefix == 0) prefix = 1; // when u see zero u start a new array so product
-                            // starts again from 1
-            if (suffix == 0) suffix = 1;
-            prefix = prefix * nums[i];
-            suffix = suffix * nums[n - i - 1];
-            maxproduct = max(maxproduct, max(prefix, suffix));
+        int currMax = nums[0];
+        int currMin = nums[0];
+        int ans = nums[0];
+
+        for(int i = 1; i < n; i++) {
+            int temp = currMax;
+
+            currMax = max({nums[i], currMax * nums[i], currMin * nums[i]});
+            currMin = min({nums[i], temp * nums[i], currMin * nums[i]});
+
+            ans = max(ans, currMax);
         }
-        return maxproduct;
+
+        return ans;
     }
 };
